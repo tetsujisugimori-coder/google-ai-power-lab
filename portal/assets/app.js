@@ -44,7 +44,8 @@ function home() {
   hero.append(
     element("h1", "Google AIを調べる、試す、引き継ぐ"),
     element("p", "Google AI Plusを起点に、公式の利用条件を調べ、WindowsとiPhoneで実際にできることを記録する研究資料室です。"),
-    anchor("Windows・iPhoneの試験票を開く", "#devices")
+    anchor("Windows・iPhoneの試験票を開く", "#devices"),
+    element("span", " · "), anchor("第2次研究室を開く", "#lab")
   );
   const rooms = element("div", null, { class: "home-grid" });
   for (const [id, caption] of [
@@ -137,9 +138,14 @@ function ticket(record) {
     schema: 1, id: record.id, result: status.value,
     conditions: inputs.get("conditions").field.value, observed: inputs.get("observed").field.value
   });
+  let unreadable = false;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (saved?.schema === 1 && saved.id === record.id) {
+    if (saved !== null) {
+      if (saved?.schema !== 1 || saved.id !== record.id || !Array.from(status.options).some(option => option.value === saved.result)
+          || fields.some(([id]) => typeof saved[id] !== "string" || saved[id].length > 4000)) {
+        throw new Error("Invalid legacy draft");
+      }
       if (Array.from(status.options).some(option => option.value === saved.result)) status.value = saved.result;
       for (const [id, { field }] of inputs) {
         if (typeof saved[id] === "string") field.value = saved[id].slice(0, 4000);
@@ -147,9 +153,11 @@ function ticket(record) {
     }
     feedback.textContent = saved ? "このブラウザの下書きを読み込みました。" : "入力はこのブラウザに自動保存されます。";
   } catch {
-    feedback.textContent = "下書きを読み込めませんでした。試験票をファイルとして保存できます。";
+    unreadable = true;
+    feedback.textContent = "下書きを読み込めませんでした。元データを保持しています。入力した試験票はJSONで保存できます。";
   }
   function save() {
+    if (unreadable) return;
     try {
       localStorage.setItem(key, JSON.stringify(collect()));
       feedback.textContent = "このブラウザに下書きを保存しました。";
@@ -194,11 +202,12 @@ function route({ focus = false } = {}) {
     return;
   }
   for (const link of navigation.querySelectorAll("a")) {
-    if (link.hash === "#" + section?.id) link.setAttribute("aria-current", "page");
+    if (link.hash === (sectionId === "lab" ? "#lab" : "#" + section?.id)) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   view.replaceChildren();
-  if (!section || (recordId && (!record || (section.id !== "ledger" && !record.sections.includes(section.id))))) {
+  if (sectionId === "lab") renderPhase2(recordId);
+  else if (!section || (recordId && (!record || (section.id !== "ledger" && !record.sections.includes(section.id))))) {
     view.append(element("h1", "資料が見つかりません"), anchor("研究台帳を開く", "#ledger"));
   } else if (record) detail(section, record);
   else if (section.id === "home") home();
@@ -214,5 +223,10 @@ for (const section of lab.sections) {
   if (section.group) navigation.append(element("h2", section.group));
   navigation.append(anchor(section.title, "#" + section.id));
 }
+navigation.prepend(anchor("第2次研究室", "#lab"));
+document.querySelector(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  main.focus();
+});
 window.addEventListener("hashchange", () => route({ focus: true }));
 route();

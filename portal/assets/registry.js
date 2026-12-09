@@ -15,7 +15,8 @@ globalThis.LAB = {
     "official": "公式仕様",
     "measured": "実測",
     "pending": "確認待ち",
-    "record": "研究記録"
+    "record": "研究記録",
+    "synthetic": "合成対照"
   },
   "sections": [
     {
@@ -629,7 +630,7 @@ globalThis.LAB = {
     {
       "id": "EX-01",
       "title": "合成試料の正解対照",
-      "kind": "measured",
+      "kind": "synthetic",
       "status": "PASS",
       "sections": [
         "results",

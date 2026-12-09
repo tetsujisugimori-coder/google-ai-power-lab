@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Google AI research portal and reproducible lab fixtures",
   "scripts": {
-    "test": "node --test tests/registry.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test"
   },
   "repository": {

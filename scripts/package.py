@@ -18,14 +18,20 @@ def written(zip_file, name, data):
     zip_file.writestr(info, data)
 
 
-def make_package(revision, destination):
+def make_package(revision, destination, phase2=False):
     head = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
     tree = git("rev-parse", head + "^{tree}").decode().strip()
-    paths = git(
-        "ls-tree", "-rz", "--name-only", head, "--",
+    selected = [
         "START.cmd", "portal", "research/device-trials.md",
         "benchmarks/fixtures", "benchmarks/protocol.md", "reports/phase1.md",
-    ).decode().strip("\0").split("\0")
+    ]
+    if phase2:
+        selected.extend([
+            "research/phase2-device-trials.md", "research/remote-probe.ps1", "research/phase2-official.md",
+            "research/workspace-trial.md", "evidence/phase1.md", "evidence/phase2.md", "reports/phase2.md",
+            "handoffs/phase2.md", "benchmarks/phase2.md", "benchmarks/api", "benchmarks/fare.mjs", "docs/preservation.md", "docs/handoff.md",
+        ])
+    paths = git("ls-tree", "-rz", "--name-only", head, "--", *selected).decode().strip("\0").split("\0")
     manifest = {"head": head, "tree": tree, "files": []}
     with ZipFile(destination, "x") as package:
         for path in paths:
@@ -49,5 +55,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("revision")
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--phase2", action="store_true", help="Include the second-phase guides and experiments")
     arguments = parser.parse_args()
-    make_package(arguments.revision, arguments.destination)
+    make_package(arguments.revision, arguments.destination, phase2=arguments.phase2)
