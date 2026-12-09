@@ -77,3 +77,17 @@ button:hover { background: #123c32; }
   .mast-inner, .shell, .foot { width: calc(100% - 1.5rem); }
   .filters { grid-template-columns: 1fr; }
 }
+.phase-references { margin-block: 1.25rem; }
+.phase-references summary { cursor: pointer; color: var(--green); font-weight: 700; }
+.phase-references li { margin-bottom: .5rem; overflow-wrap: anywhere; }
+.phase-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.phase-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+.phase-compare section { padding: .75rem; background: #eeeee5; overflow-wrap: anywhere; }
+.phase-compare h4 { margin: 0; }
+.phase-compare dt { font-weight: 700; }
+.phase-compare dd { margin: 0 0 .6rem; white-space: pre-wrap; }
+.ticket .records h3 { margin: 0; font-size: 1rem; }
+.ticket .records p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.tag.synthetic { color: #18496b; background: #e7eff6; }
+.tag.hypothesis { color: #684d12; background: #f7efd7; }
+.tag.legacy { color: #424544; background: #edeeeb; }

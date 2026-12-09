@@ -21,3 +21,13 @@ Gemini、Antigravity、Google AI Studioを中心に、GoogleのAIを個人開発
 | 審査・保全 L | [技術審査](reports/technical-review.md)、[証拠・CI](evidence/phase1.md)、[保全方針](docs/preservation.md) |
 
 `node --test tests/registry.test.mjs` で台帳・リンク・合成試料を検査できます。ブラウザ回帰は `npm ci` → `npx playwright install --with-deps chromium webkit` → `npm run test:browser`。第1次はDraft PRでレビューします。
+
+## 第2次の確認版
+
+研究室一覧から8つの研究室を開き、試験票の下書きと複数回の結果を記録できます。既存の第1次試験票は元のURLのまま使用でき、JSONまたは同じブラウザーの下書きから移行できます。ポータルの「アプリ制作工房」に比較用のMarkdownメモ管理アプリを収録しています。
+
+- [第2次研究・作業ログ](reports/phase2.md)
+- [公式仕様と確かめるべき契約表示](research/phase2-official.md)
+- [所有者向け Windows・iPhone 試験手順](research/phase2-device-trials.md)
+- [共通比較課題](benchmarks/phase2.md)・[API 対照](benchmarks/api/README.md)・[引継ぎ票](handoffs/phase2.md)
+- [第2次 CI・保全](evidence/phase2.md)
