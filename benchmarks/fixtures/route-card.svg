@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 140" width="500" height="140">
+  <title>合成巡回便の経路カード</title>
+  <rect width="500" height="140" fill="#f5f1e8"/>
+  <text x="18" y="28" font-family="sans-serif" font-size="18" fill="#23302d">2026-11 / 6 trips / 500 JPY each</text>
+  <path d="M70 72H430" stroke="#185648" stroke-width="6"/>
+  <g fill="#185648"><circle cx="70" cy="72" r="9"/><circle cx="250" cy="72" r="9"/><circle cx="430" cy="72" r="9"/></g>
+  <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#23302d">
+    <text x="70" y="112">EAST</text><text x="250" y="112">NORTH</text><text x="430" y="112">SOUTH</text>
+  </g>
+</svg>

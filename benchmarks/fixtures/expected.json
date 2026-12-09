@@ -1,0 +1,9 @@
+{
+  "route": "aoba",
+  "monthly_trips": 6,
+  "stop_count": 3,
+  "monthly_yen": 3000,
+  "effective_from": "2026-11-01",
+  "currency": "JPY",
+  "sources": ["A", "B"]
+}

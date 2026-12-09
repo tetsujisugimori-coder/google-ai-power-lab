@@ -1,0 +1,17 @@
+{
+  "name": "google-ai-power-lab",
+  "version": "1.0.0",
+  "description": "Google AI research portal and reproducible lab fixtures",
+  "scripts": {
+    "test": "node --test tests/registry.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tetsujisugimori-coder/Google-ai-power-lab.git"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.1",
+    "@playwright/test": "1.62.0"
+  }
+}
